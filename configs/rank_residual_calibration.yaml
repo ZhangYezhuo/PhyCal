@@ -1,0 +1,28 @@
+schema_version: 1
+artifact_root: artifacts/snr_aware_calibration_v9
+previous_root: artifacts/snr_aware_calibration_v8
+comparison_root: artifacts/snr_aware_calibration_v7
+primary_scorer: split_cdan
+primary_method: six_split_residual
+heads: [six_source, six_split, four_source, four_split]
+calibration_split_seed: 20261118
+source_role_sizes: [512, 128, 192, 192]
+head_seed_offset: 500000
+head_epochs: 100
+minimum_epochs: 30
+budget_epoch: 30
+warmup_epochs: 10
+source_patience: 12
+source_min_delta: 0.00001
+head_batch: 256
+head_learning_rate: 0.001
+head_weight_decay: 0.0001
+content_hidden: 64
+quality_hidden: 16
+domain_hidden: 64
+domain_learning_rate: 0.001
+domain_weight: 0.1
+grl_gamma: 10.0
+rank_nll_weight: 0.01
+threads: 4
+device: cuda

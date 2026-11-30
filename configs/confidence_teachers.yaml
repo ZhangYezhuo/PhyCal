@@ -1,0 +1,28 @@
+schema_version: 1
+artifact_root: artifacts/snr_aware_calibration_v5
+baseline_root: artifacts/uda_calibration_v4
+baseline_config: configs/uda_cdan_sfcp.yaml
+datasets: [rml22, migou_mod]
+training_seeds: [42, 43, 44]
+sources: [low, high]
+targets: [low, high]
+center_samples: 1024
+fit_samples: 4096
+validation_samples: 2048
+noise_powers: [0.0, 0.1, 0.316227766, 1.0]
+source_subset_seed: 20261117
+head_seed_offset: 200000
+head_hidden: 64
+head_epochs: 40
+head_patience: 6
+head_batch: 256
+head_learning_rate: 0.001
+head_weight_decay: 0.0001
+cdf_weight: 10.0
+cdf_smoothing: 0.15
+cdf_levels: [0.5, 0.7, 0.8, 0.85, 0.9, 0.925, 0.95, 0.975, 0.99]
+selection_nll_weight: 0.01
+coverages: [0.8, 0.9, 0.95]
+heads: [ce, quality_ce, cdf, quality_cdf]
+threads: 4
+device: cuda

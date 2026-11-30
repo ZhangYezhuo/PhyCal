@@ -1,0 +1,9 @@
+schema_version: 1
+artifact_root: artifacts/snr_aware_calibration_v7
+previous_root: artifacts/snr_aware_calibration_v6
+scorers: [student, split_source, joint_cdan, split_cdan, split_cdan_cdf]
+calibrators: [source_lac, sfcp_independent, independent_soft, cdan_soft, self_soft, self_hard]
+primary_scorer: split_cdan
+primary_method: sfcp_independent
+threads: 4
+device: cuda

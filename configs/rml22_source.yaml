@@ -1,0 +1,26 @@
+schema_version: 1
+artifact_root: artifacts/native_transfer_v1
+prepared_root: artifacts/prepared
+datasets: [rml22]
+dataset_seed_indices: {rml22: 3}
+domains:
+  low: [-6, 0]
+  high: [10, 18]
+seed: 20261103
+training_seed: 42
+source_train_cap: 21869
+source_validation_cap: 4380
+source_reference_size: 4096
+max_epochs: 40
+patience: 6
+min_delta: 0.0001
+learning_rate: 0.001
+weight_decay: 0.0001
+scheduler_patience: 3
+train_batch: 128
+device: cuda
+threads: 4
+loading: {mode: ram, max_ram_gib: 2.0, reserve_ram_gib: 2.0}
+batch_size: 4096
+calibration_size: 1024
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]

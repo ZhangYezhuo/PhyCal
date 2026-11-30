@@ -1,0 +1,167 @@
+schema_version: 1
+artifact_root: artifacts/phycal_backbones_v1
+prepared_root: artifacts/prepared
+
+# Strictly read-only sealed parent roots
+v2_root: artifacts/uda_calibration_v2
+v4_root: artifacts/uda_calibration_v4
+v5_root: artifacts/snr_aware_calibration_v5
+v10_root: artifacts/snr_aware_calibration_v10
+cspm_root: artifacts/cspmnet_phycal_v1
+multialpha_root: artifacts/phycal_multialpha_v1
+lite_root: artifacts/phycal_lite_v1
+baselines_root: artifacts/phycal_baselines_v1
+ota_root: artifacts/phycal_multipath_ota_v1
+migou_input: data/migou_mod/migou_dataset_19.08_400000x128.pkl
+
+datasets:
+  rml22:
+    domains: [low, high]
+    batches: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+    length: 128
+    cspmnet_da_epochs: 8
+    cspmnet_da_cosine: true
+  migou_mod:
+    domains: [low, high]
+    batches: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+    length: 128
+    cspmnet_da_epochs: 8
+    cspmnet_da_cosine: true
+  multipath_ota:
+    domains: [los, multipath]
+    batches: [100, 101, 102, 103, 104]
+    length: 1024
+    mcldnn_batch: 128
+    cspmnet_batch: 128
+    inference_batch: 256
+    cspmnet_da_epochs: 6
+    cspmnet_da_cosine: false
+
+training_seeds: [42, 43, 44]
+new_tracks: [mcldnn_adapt, mcldnn_source, cspmnet_adapt]
+da_comparison_methods: [cdan_m, dann_m, mcc_m]
+heads: [phy_analytic_lite, phy_zero_probe, phy_full, cf_v5feat]
+coverages: [0.75, 0.80, 0.85, 0.90, 0.95, 0.99]
+
+primary_marginal_method: phy_full_simplex_pbdr_marginal
+primary_conditional_method: phy_full_snr_adaptive
+primary_pivotal_method: phy_full_simplex_pivotal
+lite_marginal_method: phy_analytic_lite_simplex_pbdr_marginal
+lite_conditional_method: phy_analytic_lite_snr_adaptive
+lite_pivotal_method: phy_analytic_lite_simplex_pivotal
+
+# MCLDNN clean source & independent teacher (matching ResNet18/CSPMNet clean source training protocol)
+mcldnn_batch: 256
+mcldnn_lr: 0.001
+mcldnn_weight_decay: 0.0001
+mcldnn_max_epochs: 25
+mcldnn_patience: 5
+mcldnn_min_delta: 0.0001
+mcldnn_sched_patience: 2
+teacher_seed_offset: 100000
+
+# Stage-1 3-epoch A-only CDAN student (matching ResNet18-Adapt Stage 1)
+cdan_adapt_epochs: 3
+cdan_adapt_lr: 0.0001
+cdan_domain_lr: 0.001
+cdan_domain_weight: 1.0
+cdan_domain_hidden: 512
+cdan_grl_gamma: 10.0
+cdan_seed: 20261128
+
+# Stage-2 v5/v6 QualityTeacher split_cdan confidence adapter (matching ResNet18-Adapt Stage 2)
+v5_center_samples: 1024
+v5_fit_samples: 4096
+v5_val_samples: 2048
+v5_subset_seed: 20261128
+v6_head_seed_offset: 300000
+v6_content_hidden: 64
+v6_quality_hidden: 16
+v6_head_epochs: 30
+v6_warmup_epochs: 10
+v6_head_batch: 256
+v6_head_lr: 0.001
+v6_head_weight_decay: 0.0001
+v6_domain_hidden: 64
+v6_domain_lr: 0.001
+v6_domain_weight: 1.0
+v6_grl_gamma: 10.0
+v6_cdf_weight: 10.0
+v6_cdf_smoothing: 0.15
+v6_cdf_levels: [0.5, 0.7, 0.8, 0.85, 0.9, 0.925, 0.95, 0.975, 0.99]
+v6_selection_nll_weight: 0.01
+v6_noise_powers: [0.0, 0.1, 0.316227766, 1.0]
+
+# CSPMNet budget-matched DA comparison (CDAN-m, DANN-m, MCC-m vs sealed CSPMNet-PhyAdapt)
+cspmnet_batch: 256
+cspmnet_weight_decay: 0.0001
+cspmnet_adapt_epochs: 8
+cspmnet_adapt_lr: 0.0003
+cspmnet_domain_lr: 0.0003
+cspmnet_domain_hidden: 256
+cspmnet_domain_weight: 0.5
+cspmnet_grl_gamma: 10.0
+mcc_temperature: 2.5
+mcc_weight: 1.0
+
+# Physical probes (reusing sealed scorer-independent CausalBlindSpot1D checkpoints)
+kfold_seed: 20261128
+channel_view_seed: 20261121
+probe_seed: 20261122
+pivotal_seed: 20261123
+nrt_etas: [0.1, 0.316227766, 1.0, 3.16227766]
+nrt_mc_draws: 2
+blackwell_etas: [0.316227766, 1.0]
+
+# 5-fold PhyCalRankHead + View-Simplex + Pinball MLP (exact match to sealed v10/v11/lite/ota)
+n_folds: 5
+head_seed_offset: 900000
+head_epochs: 80
+minimum_epochs: 25
+warmup_epochs: 8
+source_patience: 10
+source_min_delta: 0.00001
+head_batch: 256
+head_learning_rate: 0.002
+head_weight_decay: 0.0001
+content_hidden: 64
+phys_hidden: 32
+rank_nll_weight: 0.01
+mono_weight: 0.5
+mono_margin: 0.02
+snr_gate_threshold: -0.25
+em_iters: 200
+quantile_epochs: 80
+quantile_lr: 0.005
+quantile_weight_decay: 0.001
+quantile_batch: 512
+
+# Unified Baselines
+aps_seed: 20261124
+raps_k: 2
+raps_reg: 0.05
+iw_fit_samples: 1024
+iw_regularization: 0.5
+iw_min_weight: 0.001
+iw_max_weight: 100.0
+iw_seed: 42
+mix_ratio: 0.65
+mix_seed: 20261104
+temperature_bounds: [0.05, 20.0]
+temperature_max_iterations: 500
+temperature_tolerance: 0.000001
+temperature_boundary_log_tolerance: 0.0001
+ot:
+  bandwidth_scale: 0.1
+  max_iterations: 500
+  function_tolerance: 0.00000000001
+  gradient_tolerance: 0.0000001
+  seed: 20261104
+reference_budget: 1024
+
+inference_batch: 512
+device: cuda
+cpu_workers: 8
+threads: 4
+loading:
+  mode: mmap

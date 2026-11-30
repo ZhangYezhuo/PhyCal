@@ -1,0 +1,11 @@
+schema_version: 1
+artifact_root: artifacts/uda_calibration_v3
+parent_root: artifacts/uda_calibration_v2
+threads: 4
+methods: [qtc, ot_cdf_minmax, ecp]
+ot:
+  bandwidth_scale: 0.1
+  max_iterations: 500
+  function_tolerance: 0.00000000001
+  gradient_tolerance: 0.0000001
+  seed: 20261104

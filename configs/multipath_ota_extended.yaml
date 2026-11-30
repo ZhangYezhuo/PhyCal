@@ -1,0 +1,55 @@
+schema_version: 1
+artifact_root: artifacts/phycal_multipath_ota_10b_v1
+prepared_root: artifacts/prepared
+ota_5b_root: artifacts/phycal_multipath_ota_v1
+backbones_5b_root: artifacts/phycal_backbones_v1
+
+dataset: multipath_ota
+domains: [los, multipath]
+training_seeds: [42, 43, 44]
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+old_seeds: [100, 101, 102, 103, 104]
+
+ota_tracks: [split_cdan, original, cspmnet_phy_cdan, cspmnet_source]
+backbone_tracks: [mcldnn_adapt, mcldnn_source, cspmnet_adapt]
+da_comparison_methods: [cdan_m, dann_m, mcc_m]
+heads: [phy_analytic_lite, phy_zero_probe, phy_full, cf_v5feat]
+coverages: [0.75, 0.80, 0.85, 0.90, 0.95, 0.99]
+
+# Exact frozen probe / calibration / baseline parameters matching sealed parents
+n_folds: 5
+ota_head_seed_offset: 850000
+backbone_head_seed_offset: 900000
+probe_seed: 20261122
+pivotal_seed: 20261123
+aps_seed: 20261124
+nrt_etas: [0.1, 0.316227766, 1.0, 3.16227766]
+nrt_mc_draws: 2
+snr_gate_threshold: -0.25
+em_iters: 200
+quantile_epochs: 80
+quantile_lr: 0.005
+quantile_weight_decay: 0.001
+quantile_batch: 512
+
+raps_k: 2
+raps_reg: 0.05
+iw_regularization: 0.5
+iw_min_weight: 0.001
+iw_max_weight: 100.0
+iw_seed: 42
+ot:
+  bandwidth_scale: 0.1
+  max_iterations: 500
+  function_tolerance: 0.00000000001
+  gradient_tolerance: 0.0000001
+  seed: 20261104
+reference_budget: 1024
+
+inference_batch_ota: 512
+inference_batch_backbones: 256
+device: cuda
+cpu_workers: 8
+threads: 4
+loading:
+  mode: mmap

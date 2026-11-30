@@ -1,0 +1,72 @@
+schema_version: 1
+artifact_root: artifacts/phycal_robustness_v1
+
+# Strictly read-only sealed parent roots
+v10_root: artifacts/snr_aware_calibration_v10
+cspm_root: artifacts/cspmnet_phycal_v1
+multialpha_root: artifacts/phycal_multialpha_v1
+lite_root: artifacts/phycal_lite_v1
+baselines_root: artifacts/phycal_baselines_v1
+ota_root: artifacts/phycal_multipath_ota_v1
+prepared_root: artifacts/prepared
+
+datasets:
+  rml22:
+    domains: [low, high]
+    batches: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+    na_batches: [100, 101, 102, 103, 104]
+    dominant_hard_classes: [QPSK, QAM16, QAM64]
+    dominant_easy_classes: [BPSK, GFSK, WBFM]
+    dominant_mass: 0.70
+  migou_mod:
+    domains: [low, high]
+    batches: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+    na_batches: [100, 101, 102, 103, 104]
+    dominant_hard_classes: [QPSK, QAM16, QAM64]
+    dominant_easy_classes: [BPSK, GFSK, WBFM]
+    dominant_mass: 0.70
+  multipath_ota:
+    domains: [los, multipath]
+    batches: [100, 101, 102, 103, 104]
+    na_batches: [100, 101, 102, 103, 104]
+    dominant_hard_classes: [OFDM, QPSK, QAM]
+    dominant_easy_classes: [BPSK, GMSK, WBFM]
+    dominant_mass: 0.75
+
+training_seeds: [42, 43, 44]
+tracks: [split_cdan, original, cspmnet_phy_cdan, cspmnet_source]
+heads: [phy_full, phy_analytic_lite]
+
+# Sealed parent 6-level grid is [0.75, 0.80, 0.85, 0.90, 0.95, 0.99]; indices [3, 4, 5].
+parent_coverages: [0.75, 0.80, 0.85, 0.90, 0.95, 0.99]
+coverages: [0.90, 0.95, 0.99]
+
+primary_marginal_method: phy_full_simplex_pbdr_marginal
+primary_conditional_method: phy_full_snr_adaptive
+primary_pivotal_method: phy_full_simplex_pivotal
+lite_marginal_method: phy_analytic_lite_simplex_pbdr_marginal
+lite_conditional_method: phy_analytic_lite_snr_adaptive
+lite_pivotal_method: phy_analytic_lite_simplex_pivotal
+
+# Study A (N_U sweep) and Study B (N_A View-Simplex EM + joint sweep)
+nu_budgets: [64, 128, 256, 512, 1024]
+na_budgets: [64, 128, 256, 512, 1024]
+subsample_seed: 20261130
+
+# Study C (Non-Uniform Target Class Prior / Joint Channel + Label Shift)
+label_shift_regimes: [dominant_hard_digital, dominant_easy_legacy, dirichlet_0p5]
+label_shift_repeats: 5
+label_shift_nu: 1024
+label_shift_nt: 1536
+label_shift_dirichlet_alpha: 0.5
+label_shift_min_prob: 0.015
+label_shift_max_prob: 0.45
+label_shift_seed: 20261201
+
+# Sealed hyperparameters (exact match to parent protocols)
+pivotal_seed: 20261123
+aps_seed: 20261124
+snr_gate_threshold: -0.25
+em_iters: 200
+simplex_seed_base: 20261205
+workers: 8

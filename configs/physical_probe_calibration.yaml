@@ -1,0 +1,45 @@
+schema_version: 1
+artifact_root: artifacts/snr_aware_calibration_v10
+previous_root: artifacts/snr_aware_calibration_v9
+v8_root: artifacts/snr_aware_calibration_v8
+v7_root: artifacts/snr_aware_calibration_v7
+v6_root: artifacts/snr_aware_calibration_v6
+baseline_root: artifacts/uda_calibration_v4
+scorers: [split_cdan, original]
+heads: [cf_v5feat, cf_tail_mono, phy_analytic, phy_full]
+primary_scorer: split_cdan
+primary_marginal_method: phy_full_pbdr_marginal
+primary_conditional_method: phy_full_pbdr_pivotal
+n_folds: 5
+kfold_seed: 20261120
+channel_view_seed: 20261121
+probe_seed: 20261122
+pivotal_seed: 20261123
+blindspot_seed_offset: 600000
+head_seed_offset: 700000
+blindspot_source_samples: 2048
+blindspot_channels: 32
+blindspot_epochs: 30
+blindspot_batch: 128
+blindspot_lr: 0.002
+blindspot_weight_decay: 0.0001
+nrt_etas: [0.1, 0.316227766, 1.0, 3.16227766]
+nrt_mc_draws: 2
+blackwell_etas: [0.316227766, 1.0]
+head_epochs: 80
+minimum_epochs: 25
+warmup_epochs: 8
+source_patience: 10
+source_min_delta: 0.00001
+head_batch: 256
+head_learning_rate: 0.002
+head_weight_decay: 0.0001
+content_hidden: 64
+phys_hidden: 32
+rank_nll_weight: 0.01
+mono_weight: 0.5
+mono_margin: 0.02
+pbdr_min_ess_base: 256.0
+pbdr_regularization_c: 0.5
+threads: 4
+device: cuda

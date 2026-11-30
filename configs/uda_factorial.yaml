@@ -1,0 +1,15 @@
+schema_version: 1
+base_config: configs/uda_initial.yaml
+artifact_root: artifacts/uda_calibration_v2
+parent_root: artifacts/uda_calibration_v1
+training_seeds: [42, 43, 44]
+mix_ratio: 0.65
+mix_seed: 20261104
+temperature_bounds: [0.05, 20.0]
+temperature_max_iterations: 500
+temperature_tolerance: 0.000001
+temperature_boundary_log_tolerance: 0.0001
+density_solver: liblinear
+density_max_iterations: 1000
+iw_min_weight: 0.001
+projection: clip_then_equal_node_isotonic

@@ -1,0 +1,40 @@
+schema_version: 1
+artifact_root: artifacts/cspmnet_phycal_v1
+v10_root: artifacts/snr_aware_calibration_v10
+previous_root: artifacts/snr_aware_calibration_v9
+baseline_root: artifacts/uda_calibration_v4
+scorers: [cspmnet_phy_cdan, cspmnet_source]
+heads: [cf_v5feat, phy_full]
+primary_scorer: cspmnet_phy_cdan
+primary_marginal_method: phy_full_simplex_pbdr_marginal
+primary_conditional_method: phy_full_snr_adaptive
+secondary_pivotal_method: phy_full_simplex_pivotal
+cspmnet_batch: 256
+inference_batch: 1024
+cspmnet_lr: 0.001
+cspmnet_weight_decay: 0.0001
+cspmnet_max_epochs: 40
+cspmnet_patience: 6
+cspmnet_min_delta: 0.0001
+cspmnet_sched_patience: 3
+cspmnet_teacher_seed_offset: 100000
+cspmnet_adapt_epochs: 8
+cspmnet_adapt_lr: 0.0003
+cspmnet_domain_lr: 0.0003
+cspmnet_domain_hidden: 256
+cspmnet_domain_weight: 0.5
+cspmnet_grl_gamma: 10.0
+phy_aug_p_clean: 0.50
+phy_aug_p_awgn: 0.35
+phy_aug_awgn_min: 0.05
+phy_aug_awgn_max: 1.50
+cspmnet_head_seed_offset: 800000
+snr_gate_threshold: -0.25
+em_iters: 200
+quantile_epochs: 80
+quantile_lr: 0.005
+quantile_weight_decay: 0.001
+quantile_batch: 512
+reference_budgets: [64, 128, 256, 512, 1024]
+threads: 4
+device: cuda

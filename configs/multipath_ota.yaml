@@ -1,0 +1,142 @@
+schema_version: 1
+artifact_root: artifacts/phycal_multipath_ota_v1
+prepared_dir: artifacts/prepared/multipath_ota
+dataset: multipath_ota
+domains: [los, multipath]
+training_seeds: [42, 43, 44]
+seeds: [100, 101, 102, 103, 104]
+tracks: [split_cdan, original, cspmnet_phy_cdan, cspmnet_source]
+heads: [phy_analytic_lite, phy_zero_probe, phy_full, cf_v5feat]
+coverages: [0.75, 0.80, 0.85, 0.90, 0.95, 0.99]
+
+primary_marginal_method: phy_full_simplex_pbdr_marginal
+primary_conditional_method: phy_full_snr_adaptive
+primary_pivotal_method: phy_full_simplex_pivotal
+
+# Native L=1024 ResNet18 source + CDAN
+resnet_batch: 128
+resnet_lr: 0.001
+resnet_weight_decay: 0.0001
+resnet_max_epochs: 20
+resnet_patience: 4
+resnet_min_delta: 0.0001
+resnet_sched_patience: 2
+teacher_seed_offset: 100000
+cdan_adapt_epochs: 3
+cdan_adapt_lr: 0.0001
+cdan_domain_lr: 0.001
+cdan_domain_weight: 1.0
+cdan_domain_hidden: 512
+cdan_grl_gamma: 10.0
+cdan_seed: 20261128
+
+# v5/v6 QualityTeacher split_cdan adapter
+v5_center_samples: 1024
+v5_fit_samples: 4096
+v5_val_samples: 2048
+v5_subset_seed: 20261128
+v6_head_seed_offset: 300000
+v6_content_hidden: 64
+v6_quality_hidden: 16
+v6_head_epochs: 30
+v6_warmup_epochs: 10
+v6_head_batch: 256
+v6_head_lr: 0.001
+v6_head_weight_decay: 0.0001
+v6_domain_hidden: 64
+v6_domain_lr: 0.001
+v6_domain_weight: 1.0
+v6_grl_gamma: 10.0
+v6_cdf_weight: 10.0
+v6_cdf_smoothing: 0.15
+v6_cdf_levels: [0.5, 0.7, 0.8, 0.85, 0.9, 0.925, 0.95, 0.975, 0.99]
+v6_selection_nll_weight: 0.01
+v6_noise_powers: [0.0, 0.1, 0.316227766, 1.0]
+
+# Native L=1024 CSPMNet source + PhyAdapt
+cspmnet_batch: 128
+cspmnet_lr: 0.001
+cspmnet_weight_decay: 0.0001
+cspmnet_max_epochs: 20
+cspmnet_patience: 4
+cspmnet_min_delta: 0.0001
+cspmnet_sched_patience: 2
+cspmnet_adapt_epochs: 6
+cspmnet_adapt_lr: 0.0003
+cspmnet_domain_lr: 0.0003
+cspmnet_domain_hidden: 256
+cspmnet_domain_weight: 0.5
+cspmnet_grl_gamma: 10.0
+phy_aug_p_clean: 0.50
+phy_aug_p_awgn: 0.35
+phy_aug_awgn_min: 0.05
+phy_aug_awgn_max: 1.50
+
+# Blind-spot denoiser & physical probes
+blindspot_source_samples: 2048
+blindspot_channels: 32
+blindspot_epochs: 20
+blindspot_batch: 64
+blindspot_lr: 0.002
+blindspot_weight_decay: 0.0001
+blindspot_seed_offset: 600000
+kfold_seed: 20261128
+channel_view_seed: 20261121
+probe_seed: 20261122
+pivotal_seed: 20261123
+nrt_etas: [0.1, 0.316227766, 1.0, 3.16227766]
+nrt_mc_draws: 2
+blackwell_etas: [0.316227766, 1.0]
+
+# 5-fold PhyCalRankHead + View-Simplex + Pinball MLP
+n_folds: 5
+head_seed_offset: 850000
+head_epochs: 80
+minimum_epochs: 25
+warmup_epochs: 8
+source_patience: 10
+source_min_delta: 0.00001
+head_batch: 256
+head_learning_rate: 0.002
+head_weight_decay: 0.0001
+content_hidden: 64
+phys_hidden: 32
+rank_nll_weight: 0.01
+mono_weight: 0.5
+mono_margin: 0.02
+snr_gate_threshold: -0.25
+em_iters: 200
+quantile_epochs: 80
+quantile_lr: 0.005
+quantile_weight_decay: 0.001
+quantile_batch: 512
+
+# Unified Baselines
+aps_seed: 20261124
+raps_k: 2
+raps_reg: 0.05
+iw_fit_samples: 1024
+iw_regularization: 0.5
+iw_min_weight: 0.001
+iw_max_weight: 100.0
+iw_seed: 42
+mix_ratio: 0.65
+mix_seed: 20261104
+temperature_bounds: [0.05, 20.0]
+temperature_max_iterations: 500
+temperature_tolerance: 0.000001
+temperature_boundary_log_tolerance: 0.0001
+ot:
+  bandwidth_scale: 0.1
+  max_iterations: 500
+  function_tolerance: 0.00000000001
+  gradient_tolerance: 0.0000001
+  seed: 20261104
+reference_budget: 1024
+
+inference_batch: 512
+device: cuda
+cpu_workers: 8
+threads: 4
+loading:
+  mode: mmap

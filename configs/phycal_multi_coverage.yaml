@@ -1,0 +1,29 @@
+schema_version: 1
+artifact_root: artifacts/phycal_multialpha_v1
+v11_root: artifacts/snr_aware_calibration_v11
+v10_root: artifacts/snr_aware_calibration_v10
+v4_root: artifacts/uda_calibration_v4
+cspm_root: artifacts/cspmnet_phycal_v1
+prepared_root: artifacts/prepared
+datasets: [rml22, migou_mod]
+sources: [low, high]
+targets: [low, high]
+training_seeds: [42, 43, 44]
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+tracks: [split_cdan, original, cspmnet_phy_cdan, cspmnet_source]
+heads: [phy_full]
+coverages: [0.75, 0.80, 0.85, 0.90, 0.95, 0.99]
+overlap_coverages: [0.80, 0.90, 0.95]
+primary_marginal_method: phy_full_simplex_pbdr_marginal
+primary_conditional_method: phy_full_snr_adaptive
+secondary_pivotal_method: phy_full_simplex_pivotal
+n_folds: 5
+pivotal_seed: 20261123
+multialpha_seed: 20261122
+quantile_epochs: 80
+quantile_lr: 0.005
+quantile_weight_decay: 0.001
+quantile_batch: 512
+reference_budget: 1024
+threads: 4
+device: cuda

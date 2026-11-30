@@ -1,0 +1,36 @@
+schema_version: 1
+artifact_root: artifacts/uda_calibration_v1
+prepared_root: artifacts/prepared
+migou_input: data/migou_mod/migou_dataset_19.08_400000x128.pkl
+datasets: [rml22, migou_mod]
+dataset_domains:
+  rml22: {low: [-6, 0], high: [10, 18]}
+  migou_mod: {low: [22, 22], high: [37, 37]}
+seed: 20261104
+training_seed: 42
+source_train_cap: 21869
+source_validation_cap: 4380
+source_reference_size: 1024
+adaptation_size: 1024
+batch_size: 4096
+calibration_size: 1024
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+coverages: [0.8, 0.9, 0.95]
+label_budgets: [64, 128, 256, 512, 1024]
+max_epochs: 40
+patience: 6
+min_delta: 0.0001
+learning_rate: 0.001
+weight_decay: 0.0001
+scheduler_patience: 3
+train_batch: 128
+device: cuda
+threads: 4
+inference_batch: 256
+loading: {mode: ram, max_ram_gib: 2.0, reserve_ram_gib: 2.0}
+adapt_epochs: 3
+adapt_learning_rate: 0.0001
+coral_weight: 1.0
+temperatures: [0.5, 1.0, 2.0, 4.0]
+iw_regularization: 1.0
+iw_max_weight: 20.0
