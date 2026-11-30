@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use PhyCal, please cite the manuscript below."
+title: "PhyCal: Physics-Informed Unlabeled Conformal Calibration for Automatic Modulation Classification Under Channel Shift"
+type: software
+version: 0.1.0
+license: MIT
+authors:
+  - given-names: Yezhuo
+    family-names: Zhang
+  - given-names: Zinan
+    family-names: Zhou
+  - given-names: Ruixiang
+    family-names: Zhang
+  - given-names: Xuanpeng
+    family-names: Li
+preferred-citation:
+  type: unpublished
+  title: "PhyCal: Physics-Informed Unlabeled Conformal Calibration for Automatic Modulation Classification Under Channel Shift"
+  authors:
+    - given-names: Yezhuo
+      family-names: Zhang
+    - given-names: Zinan
+      family-names: Zhou
+    - given-names: Ruixiang
+      family-names: Zhang
+    - given-names: Xuanpeng
+      family-names: Li
+  year: 2026
