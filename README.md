@@ -4,6 +4,19 @@ Research code for **Physics-Informed Unlabeled Conformal Calibration for Automat
 
 Yezhuo Zhang, Zinan Zhou, Ruixiang Zhang, and Xuanpeng Li · Southeast University · [Citation](CITATION.cff) · [License](LICENSE)
 
+# Citation
+If you find this work useful for your research, please consider citing our paper:
+
+```bibtex
+@misc{zhang2026phycal,
+  author       = {Zhang, Yezhuo and Zhou, Zinan and Zhang, Ruixiang and Li, Xuanpeng},
+  title        = {{PhyCal}: Physics-Informed Unlabeled Conformal Calibration for Automatic Modulation Classification Under Channel Shift},
+  year         = {2026},
+  howpublished = {arXiv preprint arXiv:2611.40779},
+  url          = {[https://arxiv.org/abs/2611.40779](https://arxiv.org/abs/2611.40779)}
+}
+```
+
 ## Method
 
 Channel shifts can make a modulation classifier's prediction sets miss their nominal coverage. PhyCal combines physically degraded views of labeled source I/Q frames with signal descriptors from unlabeled target frames to recalibrate a frozen classifier. Separate unlabeled target buffers estimate the channel mixture and set the prediction threshold. We evaluate ResNet18, MCLDNN, and CSPMNet on RML22, MIGOU-MOD, and real multipath OTA captures.
